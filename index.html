@@ -510,7 +510,7 @@ drawChips();drawGrid();
 $('#skgroups').innerHTML=SK.map(g=>`<div class="sk rv"><div class="eyebrow">${esc(g.name)}</div><div class="pills">${g.pills.map(p=>`<span class="pill">${esc(p)}</span>`).join('')}</div></div>`).join('');
 
 /* education */
-$('#edu').innerHTML=[['May 2026','M.S. Business Analytics, Decision Science','University of Colorado Boulder','GPA 3.7 · Unstructured & Distributed Data Modeling, ML in Python, Modern AI, RAG (LangChain)'],['May 2025','B.A. Computer Science','University of Colorado Boulder','GPA 3.5 · Computer Systems, Algorithms, Database Systems, NLP, Software Development']].map(e=>`<div class="e rv"><div class="d">${e[0]}</div><div><b>${e[1]}</b><br><span>${e[2]}</span><br><span>${e[3]}</span></div></div>`).join('');
+$('#edu').innerHTML=[['May 2026','M.S. Business Analytics, Decision Science','University of Colorado Boulder','GPA 3.7 · Unstructured & Distributed Data Modeling, ML in Python, Modern AI, RAG (LangChain)'],['May 2025','B.A. Computer Science, Minor in Business','University of Colorado Boulder','GPA 3.5 · Dean’s List (Spring 2024, Spring 2025) · Computer Systems, Algorithms, Database Systems, NLP, Software Development']].map(e=>`<div class="e rv"><div class="d">${e[0]}</div><div><b>${e[1]}</b><br><span>${e[2]}</span><br><span>${e[3]}</span></div></div>`).join('');
 /* credentials */
 (function(){const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
  const items=CE.map(c=>{const mm=c.meta.match(/((?:[A-Z][a-z]{2} )?\d{4})(?: ·|$)/);return {d:mm?mm[1]:null,n:c.name,m:c.meta.replace(/^(.*?) · Issued .*? · (Expires .*)$/,'$1 · $2').replace(/^(.*?) · Issued .*$/,'$1').replace(/ · (?:[A-Z][a-z]{2} )?\d{4}$/,''),i:c.id}});
