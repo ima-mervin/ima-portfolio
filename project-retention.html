@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Distributed Random Forest pipeline on AWS EMR achieving 84% AUC-ROC and surfacing $862K in revenue at risk, with dbt-versioned, traceable transformations.">
+<meta name="description" content="Distributed Spark MLlib Random Forest pipeline on AWS EMR achieving 84% AUC-ROC and surfacing $862K in revenue at risk, with dbt-versioned, traceable transformations.">
 <title>Customer Retention Engine · Ima Mervin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -227,6 +227,18 @@ a.card{text-decoration:none;color:inherit}
 .contact .note{color:color-mix(in srgb,var(--bg) 70%,transparent)}
 @media (max-width:720px){.contact{grid-template-columns:minmax(0,1fr);padding:28px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style id="chic">
+:root:root:root{--bg:#FBF8F4!important;--surface:#FFFDFB!important;--surface2:#F7F2EC!important;--ink:#2B2320!important;--ink2:#564943!important;--mute:#8C7D74!important;--line:#E9E0D6!important;--grid:transparent!important;--accent:#8A5A4A!important;--accent-ink:#FFFDFB!important;--accent-soft:rgba(138,90,74,.09)!important;--ok:#6F8466!important;color-scheme:light;--f-display:'Cormorant Garamond','Crimson Text',Georgia,serif;--f-body:'DM Sans',Inter,system-ui,sans-serif;--f-mono:'DM Sans',Inter,system-ui,sans-serif}
+body{background-image:none!important}
+#theme,.ibtn,#themebtn{display:none!important}
+*{text-shadow:none!important}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond','Crimson Text',Georgia,serif!important;font-weight:600!important;letter-spacing:0!important}
+.trace{grid-template-columns:minmax(0,1fr)!important}
+.node small{letter-spacing:.02em;overflow-wrap:anywhere}
+.node b{font-family:'DM Sans',Inter,system-ui,sans-serif}
+.stat{background:none!important;border-width:1px 0 0!important;border-radius:0!important;padding-left:0!important}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -243,13 +255,13 @@ a.card{text-decoration:none;color:inherit}
   <a class="crumb" href="index.html#projects">← All projects</a>
   <div class="eyebrow" style="margin-top:22px">Data analytics · ML · 2025</div>
   <h1>Customer Retention Engine</h1>
-  <p class="lede">Distributed Random Forest pipeline on AWS EMR achieving 84% AUC-ROC and surfacing $862K in revenue at risk, with dbt-versioned, traceable transformations.</p>
+  <p class="lede">Distributed Spark MLlib Random Forest pipeline on AWS EMR achieving 84% AUC-ROC and surfacing $862K in revenue at risk, with dbt-versioned, traceable transformations.</p>
   
   <div class="det"><div class="pills"><span class="tag">Data Analytics · ML</span><span class="tag">6 weeks</span><span class="tag">PySpark · AWS EMR · dbt</span></div><div class="stat-row">
 <div class="stat"><div class="stat-num">84%</div><div class="stat-label">AUC-ROC score</div></div>
 <div class="stat"><div class="stat-num">$862K</div><div class="stat-label">Revenue at risk identified</div></div>
-<div class="stat"><div class="stat-num">7K+</div><div class="stat-label">Records analyzed</div></div>
-</div><h2>Overview</h2><p>Built a <strong>Random Forest classification model</strong> using PySpark on AWS EMR to predict customer churn across a dataset of 7,000+ records. The model surfaces the highest-risk customers and quantifies the revenue exposure associated with predicted churn — enabling proactive retention intervention.</p><div class="arch"><h2>Architecture &amp; data flow</h2><p class="intro">From customer records to a ranked list of revenue at risk. Select a stage or run the trace.</p><div class="trace"><div class="panel flow" id="flow"></div><div class="panel detail" id="detail"></div></div></div><h2>Core concepts</h2><ul>
+<div class="stat"><div class="stat-num">7,043</div><div class="stat-label">Records analyzed</div></div>
+</div><h2>Overview</h2><p>Built a <strong>Random Forest classification model</strong> using PySpark and Spark MLlib on AWS EMR (5 executors, Parquet on S3) to predict customer churn. It runs on 7,043 records and is designed to scale to millions. Team of five. The model surfaces the highest-risk customers and quantifies the revenue exposure associated with predicted churn — enabling proactive retention intervention.</p><div class="arch"><h2>Architecture &amp; data flow</h2><p class="intro">From customer records to a ranked list of revenue at risk. Select a stage or run the trace.</p><div class="trace"><div class="panel flow" id="flow"></div><div class="panel detail" id="detail"></div></div></div><h2>Core concepts</h2><ul>
 <li><strong>Predictive risk segmentation</strong> using Random Forest with hyperparameter tuning via cross-validation</li>
 <li><strong>Distributed processing</strong> on AWS EMR to handle large-scale data transformation with PySpark</li>
 <li><strong>Version-controlled data modeling</strong> — dbt for transformation logic, keeping feature definitions reproducible and reviewable</li>
@@ -257,16 +269,22 @@ a.card{text-decoration:none;color:inherit}
 <li><strong>Revenue impact modeling</strong> — each at-risk segment mapped to customer lifetime value to produce a dollar figure</li>
 <li><strong>Feature engineering</strong> from behavioral, transactional, and temporal signals</li>
 </ul><h2>Tech stack</h2><div class="stack-row">
-<span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">AWS EMR</span><span class="chip">dbt</span><span class="chip">Scikit-learn</span><span class="chip">S3</span><span class="chip">Pandas</span><span class="chip">Random Forest</span>
-</div><h2>Development notes</h2><p>The pipeline ran on AWS EMR using PySpark for distributed feature transformation, with the Random Forest trained via Scikit-learn after collecting results locally:</p><pre><code><span class="kw">from</span> pyspark.ml.feature <span class="kw">import</span> VectorAssembler
-<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">AWS EMR</span><span class="chip">dbt</span><span class="chip">Spark MLlib</span><span class="chip">S3</span><span class="chip">Pandas</span><span class="chip">Random Forest</span>
+</div><h2>Development notes</h2><p>The pipeline ran on AWS EMR using PySpark for distributed feature transformation, with eight Random Forest configurations tuned in Spark MLlib using 5-fold cross-validation:</p><pre><code><span class="kw">from</span> pyspark.ml.feature <span class="kw">import</span> VectorAssembler
+<span class="kw">from</span> pyspark.ml.classification <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> pyspark.ml.evaluation <span class="kw">import</span> BinaryClassificationEvaluator
+<span class="kw">from</span> pyspark.ml.tuning <span class="kw">import</span> CrossValidator, ParamGridBuilder
 
-assembler = VectorAssembler(
-    inputCols=feature_cols,
-    outputCol=<span class="str">"features"</span>
-)
-<span class="cm"># AUC-ROC: 0.84 on holdout set</span>
-model.fit(X_train, y_train)</code></pre><blockquote>"The best models don't just predict — they quantify what inaction costs."</blockquote><p>Revenue at risk was calculated by multiplying predicted churn probability by each customer's 12-month CLV estimate, surfacing a ranked list of accounts for the retention team to prioritize.</p></div>
+assembler = VectorAssembler(inputCols=feature_cols, outputCol=<span class="str">"features"</span>)
+rf = RandomForestClassifier(labelCol=<span class="str">"label"</span>)
+grid = (ParamGridBuilder()
+        .addGrid(rf.numTrees, [50, 100])
+        .addGrid(rf.maxDepth, [4, 6, 8, 10])  <span class="cm"># 8 configs</span>
+        .build())
+cv = CrossValidator(estimator=rf, estimatorParamMaps=grid,
+                    evaluator=BinaryClassificationEvaluator(), numFolds=5)
+model = cv.fit(assembler.transform(train_df))
+<span class="cm"># AUC-ROC: 0.84</span></code></pre><blockquote>"The best models don't just predict — they quantify what inaction costs."</blockquote><p>Revenue at risk was calculated by multiplying predicted churn probability by each customer's 12-month CLV estimate, surfacing a ranked list of accounts for the retention team to prioritize.</p></div>
   <nav class="pager" aria-label="More projects"><a href="project-deepfake.html"><small>Previous</small>Deepfake Detection System</a><a href="project-liberty.html"><small>Next</small>Liberty Energy Workforce Analytics</a></nav>
   <footer><span>Ima Mary Mervin · United States</span><span>© 2026</span></footer>
 </div></main>
@@ -282,7 +300,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('im-theme',n)}catch(e){}}})();
 
 
-window.ARCH={"rows": [["src", "dbt", "emr", "model", "impact"]], "intro": "From customer records to a ranked list of revenue at risk. Select a stage or run the trace.", "nodes": {"src": {"z": "Input", "n": "Customer records", "does": "7,000+ records of behavioral, transactional, and temporal signals.", "ctl": ["Threat model covers exposure of customer data"], "note": ""}, "dbt": {"z": "Transformation", "n": "dbt models", "does": "Feature definitions and transformation logic live in dbt.", "ctl": ["Version-controlled, traceable, and reviewable", "Threat model covers integrity of source data and transformations"], "note": ""}, "emr": {"z": "Processing", "n": "PySpark on AWS EMR", "does": "Distributed feature transformation at scale.", "ctl": [], "note": ""}, "model": {"z": "Model", "n": "Random Forest", "does": "Trained with Scikit-learn after collecting results locally, with hyperparameters tuned by cross-validation.", "ctl": ["84% AUC-ROC", "Cross-validated evaluation guards against misleading predictions"], "note": ""}, "impact": {"z": "Output", "n": "Revenue at risk", "does": "Predicted churn probability times each customer's 12-month lifetime value estimate gives a ranked account list for the retention team. $862K surfaced.", "ctl": [], "note": ""}}, "steps": [["src", "Customer records enter the pipeline."], ["dbt", "dbt applies version-controlled transformations."], ["emr", "PySpark on EMR builds the features."], ["model", "The Random Forest scores each customer's churn risk."], ["impact", "Risk is converted into dollars and ranked."]]};
+window.ARCH={"rows": [["src", "dbt", "emr", "model", "impact"]], "intro": "From customer records to a ranked list of revenue at risk. Select a stage or run the trace.", "nodes": {"src": {"z": "Input", "n": "Customer records", "does": "7,043 records of behavioral, transactional, and temporal signals.", "ctl": ["Threat model covers exposure of customer data"], "note": ""}, "dbt": {"z": "Transformation", "n": "dbt models", "does": "Feature definitions and transformation logic live in dbt.", "ctl": ["Version-controlled, traceable, and reviewable", "Threat model covers integrity of source data and transformations"], "note": ""}, "emr": {"z": "Processing", "n": "PySpark on AWS EMR", "does": "Distributed feature transformation at scale.", "ctl": [], "note": ""}, "model": {"z": "Model", "n": "Random Forest", "does": "Trained in Spark MLlib, with eight configurations tuned by 5-fold cross-validation.", "ctl": ["84% AUC-ROC", "Cross-validated evaluation guards against misleading predictions"], "note": ""}, "impact": {"z": "Output", "n": "Revenue at risk", "does": "Predicted churn probability times each customer's 12-month lifetime value estimate gives a ranked account list for the retention team. $862K surfaced.", "ctl": [], "note": ""}}, "steps": [["src", "Customer records enter the pipeline."], ["dbt", "dbt applies version-controlled transformations."], ["emr", "PySpark on EMR builds the features."], ["model", "The Random Forest scores each customer's churn risk."], ["impact", "Risk is converted into dollars and ranked."]]};
 /* trace */
 (function(){const C=window.ARCH;let sel=C.steps[0][0],timer=null,si=-1;
  const f=$('#flow');
